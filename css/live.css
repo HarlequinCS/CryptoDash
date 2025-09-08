@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #161616;
+  font-family: 'Mukta', sans-serif;
+}
+
+/* =========================
+   COIN CARD
+========================= */
+.coin {
+  display: flex;
+  width: 460px;          /* default desktop */
+  max-width: 90%;        /* responsive */
+  height: 100px;
+  border-radius: 8px;
+  margin: 15px 0;
+  overflow: hidden;
+  background-color: #202022;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.coin:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive width */
+@media (max-width: 768px) {
+  .coin {
+    width: 90%;
+  }
+}
+@media (max-width: 480px) {
+  .coin {
+    width: 95%;
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   COIN CONTENT
+========================= */
+.coin .coin-logo {
+  width: 100px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.coin .coin-logo img {
+  width: 70%;
+  height: 70%;
+}
+
+.coin .coin-name {
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 15px;
+}
+.coin .coin-name h3 {
+  font-size: clamp(16px, 2vw, 28px); /* responsive font */
+  text-transform: uppercase;
+  color: #fff;
+}
+.coin .coin-name span {
+  font-size: clamp(10px, 1.5vw, 14px); /* responsive font */
+  font-weight: 600;
+  color: #aaa;
+  margin: 6px 0 0 2px;
+}
+
+.coin .coin-price {
+  display: grid;
+  align-items: center;
+  text-align: right;
+  margin-left: auto;
+  padding: 8px 22px 0 0;
+}
+.coin .coin-price .price {
+  font-size: clamp(16px, 2vw, 26px); /* responsive font */
+  font-weight: 600;
+  margin-top: -6px;
+}
+.coin .coin-price .change {
+  font-size: clamp(12px, 1.5vw, 16px); /* responsive font */
+  font-weight: 600;
+  margin-top: -30px;
+  color: #aaa;
+}
+
+/* Rising / Falling */
+.coin.rising {
+  background: linear-gradient(90deg, #202022, #4eb64510);
+}
+.coin.rising .coin-price .price {
+  color: #30ff20;
+}
+
+.coin.falling {
+  background: linear-gradient(90deg, #202022, #aa444425);
+}
+.coin.falling .coin-price .price {
+  color: #ff4040;
+}
+
+.price-up {
+  animation: flashGreen 0.8s ease;
+}
+.price-down {
+  animation: flashRed 0.8s ease;
+}
+
+@keyframes flashGreen {
+  0% { background-color: #30ff2080; }
+  100% { background-color: transparent; }
+}
+
+@keyframes flashRed {
+  0% { background-color: #ff404080; }
+  100% { background-color: transparent; }
+}
