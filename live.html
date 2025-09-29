@@ -3,15 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Crypto Prices</title>
+  <title>CryptoDash — Live Crypto Prices</title>
   <!-- Link CSS -->
   <link rel="stylesheet" href="css/live.css">
 </head>
 <body>
-  <!-- Container untuk coin cards -->
-  <div class="container"></div>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">₿</div>
+      <div class="titles">
+        <h1>CryptoDash</h1>
+        <p>Live market overview</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search coin (e.g. bitcoin, eth)" aria-label="Search coins">
+      </div>
+      <div class="sort">
+        <select id="sortSelect" aria-label="Sort coins">
+          <option value="market_cap_desc">Market Cap ↓</option>
+          <option value="market_cap_asc">Market Cap ↑</option>
+          <option value="price_desc">Price ↓</option>
+          <option value="price_asc">Price ↑</option>
+          <option value="change_desc">24h Change ↓</option>
+          <option value="change_asc">24h Change ↑</option>
+          <option value="name_asc">Name A→Z</option>
+          <option value="name_desc">Name Z→A</option>
+        </select>
+      </div>
+      <div class="meta">
+        <span id="lastUpdated" title="Last updated">—</span>
+      </div>
+    </div>
+  </header>
 
-  <!-- Link JS -->
-  <script src="js/live.js"></script>
+  <main class="app-main">
+    <div class="container">
+      <div class="coins-grid" id="coinsGrid"></div>
+    </div>
+  </main>
+
+  <!-- Vanilla JS App -->
+  <script src="js/live.vanilla.js"></script>
 </body>
 </html>
